@@ -75,21 +75,11 @@ const StorySection = () => {
                 </div>
               </div>
 
-              {/* Spacer untuk sisi seberang */}
               <div className="hidden md:block w-1/2" />
             </motion.div>
           ))}
         </div>
       </div>
-
-      {/* Ornamen Akhir Cerita */}
-      <motion.div
-        initial={{ scale: 0 }}
-        whileInView={{ scale: 1 }}
-        className="mt-20 relative"
-      >
-        <div className="text-amber-400 text-3xl">❤</div>
-      </motion.div>
     </section>
   );
 };

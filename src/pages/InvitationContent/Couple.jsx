@@ -1,91 +1,122 @@
 import { motion } from "framer-motion";
 import React from "react";
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 1.2, ease: "easeOut" },
+  },
+};
+
+const slideSoft = (direction = 1) => ({
+  hidden: { opacity: 0, x: 60 * direction },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 1.3, ease: "easeOut" },
+  },
+});
+
 const CoupleSection = () => {
   return (
-    <section className="min-h-screen w-full flex flex-col items-center justify-center py-12 px-6 relative overflow-hidden">
-      {/* Judul Section - Putih Bersih dengan Shadow */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="text-center mb-16"
-      >
-        <h2 className="font-serif text-3xl md:text-5xl text-white italic drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-          Mempelai
-        </h2>
-        <div className="h-[1px] w-20 bg-amber-400 mx-auto mt-4 shadow-lg" />
-      </motion.div>
+    <section className="relative min-h-screen w-full flex items-center justify-center px-6 py-20 overflow-hidden">
+      {/* Soft glow background */}
+      <div className="absolute inset-0 " />
 
-      <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 w-full max-w-6xl">
-        {/* Mempelai Pria */}
+      <div className="relative z-10 w-full max-w-7xl">
+        {/* Title */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.2 }}
-          className="text-center"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="text-center mb-24"
         >
-          {/* Frame Foto dengan Ring Emas Menyala */}
-          <div className="w-52 h-52 md:w-72 md:h-72 rounded-full border-[3px] border-amber-100 p-2 mb-8 mx-auto shadow-[0_0_20px_rgba(251,191,36,0.4)]">
-            <img
-              src="/galeri/Pria.jpeg"
-              className="w-full h-full object-cover rounded-full shadow-md"
-              alt="Mempelai Pria"
-            />
-          </div>
-
-          {/* Nama Mempelai - Warna Emas Khusus */}
-          <h3 className="font-serif text-4xl md:text-5xl text-amber-100 mb-3 italic drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-            Aris Pratama, S.T
-          </h3>
-
-          <div className="space-y-1">
-            <p className="text-white/80 text-xs md:text-sm tracking-[0.3em] uppercase font-light drop-shadow-md">
-              Putra pertama dari
-            </p>
-            <p className="text-white text-lg md:text-xl font-medium drop-shadow-md">
-              Bpk. Bambang Wijaya <span className="text-amber-400">&</span> Ibu
-              Ratna Sari
-            </p>
-          </div>
+          <p className="uppercase tracking-[0.4em] text-amber-400/80 text-xs mb-4">
+            The Bride & The Groom
+          </p>
+          <h2 className="font-serif text-4xl md:text-6xl text-white italic">
+            Mempelai
+          </h2>
+          <div className="h-px w-24 bg-amber-400 mx-auto mt-8 opacity-70" />
         </motion.div>
 
-        {/* Simbol Dan (&) */}
-        <div className="font-serif text-6xl text-amber-400/60 italic md:block hidden animate-pulse">
-          &
+        <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-20">
+          {/* Groom */}
+          <motion.div
+            variants={slideSoft(-1)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto mb-10">
+              <div className="absolute inset-0 rounded-full border border-amber-300/40 shadow-[0_0_40px_rgba(251,191,36,0.25)]" />
+              <img
+                src="/galeri/Pria.jpeg"
+                alt="Mempelai Pria"
+                className="relative z-10 w-full h-full object-cover rounded-full"
+              />
+            </div>
+
+            <h3 className="font-serif text-4xl md:text-5xl text-amber-100 italic mb-4">
+              Aris Pratama, S.T
+            </h3>
+
+            <p className="text-white/70 text-sm tracking-widest uppercase mb-2">
+              Putra Pertama dari
+            </p>
+            <p className="text-white text-lg leading-relaxed">
+              Bapak Bambang Wijaya <br />
+              <span className="text-amber-400">&</span> Ibu Ratna Sari
+            </p>
+          </motion.div>
+
+          {/* Separator */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="hidden md:flex items-center justify-center"
+          >
+            <span className="font-serif text-7xl text-amber-400/60 italic">
+              &
+            </span>
+          </motion.div>
+
+          {/* Bride */}
+          <motion.div
+            variants={slideSoft(1)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto mb-10">
+              <div className="absolute inset-0 rounded-full border border-amber-300/40 shadow-[0_0_40px_rgba(251,191,36,0.25)]" />
+              <img
+                src="/galeri/Wanita.jpg"
+                alt="Mempelai Wanita"
+                className="relative z-10 w-full h-full object-cover rounded-full"
+              />
+            </div>
+
+            <h3 className="font-serif text-4xl md:text-5xl text-amber-100 italic mb-4">
+              Amira Putri, S.Ars
+            </h3>
+
+            <p className="text-white/70 text-sm tracking-widest uppercase mb-2">
+              Putri Bungsu dari
+            </p>
+            <p className="text-white text-lg leading-relaxed">
+              Bapak Ahmad Suherman <br />
+              <span className="text-amber-400">&</span> Ibu Siti Aminah
+            </p>
+          </motion.div>
         </div>
-
-        {/* Mempelai Wanita */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.2 }}
-          className="text-center"
-        >
-          {/* Frame Foto dengan Ring Emas Menyala */}
-          <div className="w-52 h-52 md:w-72 md:h-72 rounded-full border-[3px] border-amber-100 p-2 mb-8 mx-auto shadow-[0_0_20px_rgba(251,191,36,0.4)]">
-            <img
-              src="/galeri/Wanita.jpg"
-              className="w-full h-full object-cover rounded-full shadow-md"
-              alt="Mempelai Wanita"
-            />
-          </div>
-
-          {/* Nama Mempelai - Warna Emas Khusus */}
-          <h3 className="font-serif text-4xl md:text-5xl text-amber-100 mb-3 italic drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-            Amira Putri, S.Ars
-          </h3>
-
-          <div className="space-y-1">
-            <p className="text-white/80 text-xs md:text-sm tracking-[0.3em] uppercase font-light drop-shadow-md">
-              Putri bungsu dari
-            </p>
-            <p className="text-white text-lg md:text-xl font-medium drop-shadow-md">
-              Bpk. Ahmad Suherman <span className="text-amber-400">&</span> Ibu
-              Siti Aminah
-            </p>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

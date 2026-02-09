@@ -9,13 +9,13 @@ const GiftSection = () => {
       bank: "BANK BCA",
       number: "1234567890",
       owner: "Aris Pratama",
-      logo: "/galeri/BCA.svg", // Ganti jika ada logo lokal
+      logo: "/galeri/BCA.svg",
     },
     {
       bank: "BANK MANDIRI",
       number: "0987654321",
       owner: "Amira Putri",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Bank_Mandiri_logo_2016.svg",
+      logo: "/galeri/mandiri.png",
     },
   ];
 
@@ -54,11 +54,13 @@ const GiftSection = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             className="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl text-center flex flex-col items-center shadow-xl group"
           >
-            {/* Logo Bank (Opsional) */}
-            <div className="h-10 mb-6 flex items-center justify-center grayscale invert brightness-200">
-              <h4 className="text-amber-200 font-bold tracking-widest text-xl">
-                {item.bank}
-              </h4>
+            {/* Logo Bank */}
+            <div className="h-12 mb-6 flex items-center justify-center">
+              <img
+                src={item.logo}
+                alt={item.bank}
+                className="h-full object-contain opacity-90 transition duration-300"
+              />
             </div>
 
             <p className="text-white/70 text-xs tracking-widest uppercase mb-2">

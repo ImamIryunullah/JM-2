@@ -10,7 +10,7 @@ const RSVPSection = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Logika kirim pesan (bisa ke WhatsApp atau Database)
+
     const pesanWA = `Halo, saya ${formData.nama}. Saya menyatakan ${formData.hadir} di acara pernikahan Aris & Amira. Pesan: ${formData.pesan}`;
     window.open(
       `https://wa.me/628123456789?text=${encodeURIComponent(pesanWA)}`,
@@ -20,7 +20,6 @@ const RSVPSection = () => {
 
   return (
     <section className="min-h-screen w-full py-24 px-6 relative flex flex-col items-center justify-center overflow-hidden">
-      {/* Background Decor - Garis Silang Halus */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[1px] h-full bg-amber-400 rotate-12" />
         <div className="absolute top-0 right-1/4 w-[1px] h-full bg-amber-400 -rotate-12" />
@@ -32,9 +31,7 @@ const RSVPSection = () => {
         transition={{ duration: 1 }}
         className="w-full max-w-xl z-10"
       >
-        {/* Card Container */}
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-8 md:p-12 rounded-[2rem] shadow-2xl relative">
-          {/* Header */}
           <div className="text-center mb-10">
             <h2 className="font-serif text-3xl md:text-4xl text-amber-100 italic mb-2">
               Konfirmasi Kehadiran
@@ -46,7 +43,6 @@ const RSVPSection = () => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Input Nama */}
             <div>
               <label className="text-amber-100/80 text-[10px] uppercase tracking-widest ml-1 mb-2 block">
                 Nama Lengkap
@@ -62,7 +58,6 @@ const RSVPSection = () => {
               />
             </div>
 
-            {/* Select Kehadiran */}
             <div>
               <label className="text-amber-100/80 text-[10px] uppercase tracking-widest ml-1 mb-2 block">
                 Konfirmasi Kehadiran
@@ -82,7 +77,6 @@ const RSVPSection = () => {
               </select>
             </div>
 
-            {/* Textarea Pesan */}
             <div>
               <label className="text-amber-100/80 text-[10px] uppercase tracking-widest ml-1 mb-2 block">
                 Ucapan & Doa
@@ -97,7 +91,6 @@ const RSVPSection = () => {
               ></textarea>
             </div>
 
-            {/* Submit Button */}
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -108,11 +101,6 @@ const RSVPSection = () => {
             </motion.button>
           </form>
         </div>
-
-        {/* Branding Kecil */}
-        <p className="mt-12 text-center text-white/30 text-[10px] tracking-[0.5em] uppercase">
-          Digital Invitation by Jejak Momen
-        </p>
       </motion.div>
     </section>
   );
