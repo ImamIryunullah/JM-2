@@ -1,110 +1,107 @@
 import { motion } from "framer-motion";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1.1, ease: "easeOut" },
-  },
-};
+import React from "react";
 
 const EventSection = () => {
+  const events = [
+    {
+      title: "Akad Nikah",
+      date: "Sabtu, 17 Agustus 2026",
+      time: "08.00 - 10.00 WIB",
+      location: "Masjid Agung Al-Barkah",
+      address: "Jl. Veteran No.1, margajaya, Bekasi Selatan",
+      link: "https://maps.google.com",
+    },
+    {
+      title: "Resepsi",
+      date: "Sabtu, 17 Agustus 2026",
+      time: "11.00 - 13.00 WIB",
+      location: "Grand Ballroom Hotel",
+      address: "Jl. Jendral Sudirman Kav. 10-12, Jakarta Pusat",
+      link: "https://maps.google.com",
+    },
+  ];
+
   return (
-    <section className="relative z-10 px-6 py-32">
+    <section className="min-h-screen w-full py-24 px-6 relative overflow-hidden flex flex-col items-center justify-center">
+      {/* Ornamen Garis Dekoratif (Background) agar tidak kosong */}
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-full bg-gradient-to-b from-transparent via-amber-400 to-transparent" />
+        <div className="absolute top-1/4 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+      </div>
+
+      {/* Judul Section */}
       <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-120px" }}
-        className="max-w-5xl mx-auto"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="text-center mb-16 relative z-10"
       >
-        {/* TITLE */}
-        <motion.div variants={fadeUp} className="text-center mb-28">
-          <p className="text-[10px] tracking-[0.6em] uppercase text-[#d6c28f]/80 mb-4">
-            Event
-          </p>
-          <h2 className="font-serif text-4xl md:text-6xl font-light">
-            Akad & Resepsi
-          </h2>
-        </motion.div>
-
-        {/* EVENTS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-          {/* AKAD */}
-          <motion.div
-            variants={fadeUp}
-            className="relative bg-black/30 backdrop-blur-md border border-white/10 rounded-3xl px-10 py-14 text-center"
-          >
-            <p className="text-[10px] tracking-[0.5em] uppercase text-[#d6c28f] mb-6">
-              Akad Nikah
-            </p>
-
-            <h3 className="font-serif text-3xl md:text-4xl font-light mb-4">
-              Sabtu
-            </h3>
-
-            <p className="text-sm tracking-[0.3em] uppercase text-white/70 mb-6">
-              12 Agustus 2026
-            </p>
-
-            <p className="font-serif text-5xl md:text-6xl font-light mb-8">
-              08.00 WIB
-            </p>
-
-            <p className="text-sm text-white/60 leading-relaxed mb-10">
-              Masjid Penaraga
-              <br />
-              Kota Bima
-            </p>
-
-            <a
-              href="https://maps.app.goo.gl/BaaKBmPUWGJuBuA66"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-[10px] tracking-[0.4em] uppercase border-b border-white/40 pb-2 hover:text-[#d6c28f] transition"
-            >
-              Lihat Lokasi
-            </a>
-          </motion.div>
-
-          {/* RESEPSI */}
-          <motion.div
-            variants={fadeUp}
-            className="relative bg-black/30 backdrop-blur-md border border-white/10 rounded-3xl px-10 py-14 text-center"
-          >
-            <p className="text-[10px] tracking-[0.5em] uppercase text-[#d6c28f] mb-6">
-              Resepsi
-            </p>
-
-            <h3 className="font-serif text-3xl md:text-4xl font-light mb-4">
-              Sabtu
-            </h3>
-
-            <p className="text-sm tracking-[0.3em] uppercase text-white/70 mb-6">
-              12 Agustus 2026
-            </p>
-
-            <p className="font-serif text-5xl md:text-6xl font-light mb-8">
-              11.00 WIB
-            </p>
-
-            <p className="text-sm text-white/60 leading-relaxed mb-10">
-              Paruga Na'e / Convention Hall
-              <br />
-              Kota Bima
-            </p>
-
-            <a
-              href="https://maps.app.goo.gl/Lt46JWAauWTRfgum6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-[10px] tracking-[0.4em] uppercase border-b border-white/40 pb-2 hover:text-[#d6c28f] transition"
-            >
-              Lihat Lokasi
-            </a>
-          </motion.div>
+        <h2 className="font-serif text-3xl md:text-5xl text-white italic drop-shadow-md">
+          Waktu & Tempat
+        </h2>
+        <div className="flex items-center justify-center gap-4 mt-4">
+          <div className="h-[1px] w-12 bg-amber-400" />
+          <div className="w-2 h-2 rotate-45 border border-amber-400" />
+          <div className="h-[1px] w-12 bg-amber-400" />
         </div>
       </motion.div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-5xl relative z-10">
+        {events.map((event, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: index * 0.2 }}
+            className="group relative bg-white/10 backdrop-blur-md border border-white/20 p-8 md:p-12 rounded-2xl text-center hover:bg-white/15 transition-all duration-500 shadow-2xl"
+          >
+            {/* Ikon Dekoratif Atas */}
+            <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-amber-100 text-stone-900 px-4 py-1 rounded-full text-[10px] tracking-[0.3em] uppercase font-bold">
+              {event.title}
+            </div>
+
+            <h3 className="font-serif text-3xl text-amber-100 mb-6 italic">
+              {event.date}
+            </h3>
+
+            <div className="space-y-4 text-white">
+              <div className="flex flex-col items-center">
+                <span className="text-amber-400 text-xs tracking-[0.2em] uppercase mb-1">
+                  Pukul
+                </span>
+                <p className="text-lg font-light tracking-widest">
+                  {event.time}
+                </p>
+              </div>
+
+              <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent my-6" />
+
+              <div className="flex flex-col items-center">
+                <span className="text-amber-400 text-xs tracking-[0.2em] uppercase mb-1">
+                  Lokasi
+                </span>
+                <p className="text-xl font-serif mb-2 italic tracking-wide">
+                  {event.location}
+                </p>
+                <p className="text-sm text-white/70 leading-relaxed max-w-[250px]">
+                  {event.address}
+                </p>
+              </div>
+
+              <motion.a
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                href={event.link}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block mt-8 px-8 py-3 bg-amber-100/10 border border-amber-100/50 text-amber-100 rounded-full text-xs tracking-[0.2em] uppercase hover:bg-amber-100 hover:text-stone-900 transition-all duration-300"
+              >
+                Lihat Lokasi
+              </motion.a>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
 };

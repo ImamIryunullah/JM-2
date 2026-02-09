@@ -1,45 +1,25 @@
+import React from "react";
 import { motion } from "framer-motion";
 
 const QuoteSection = () => {
   return (
-    <section className="relative text-white py-32 px-6 overflow-hidden">
-      {/* Ornamental blur */}
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#d6c28f]/10 rounded-full blur-[160px]" />
-
+    <section className="min-h-screen w-full flex flex-col items-center justify-center p-8 text-center">
       <motion.div
-        initial={{ opacity: 0, y: 60 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-        className="relative z-10 max-w-3xl mx-auto text-center space-y-12"
+        transition={{ duration: 1.5 }}
+        className="max-w-2xl bg-white/5 p-10 rounded-2xl backdrop-blur-sm shadow-xl border border-white/20"
       >
-        {/* Quote */}
-        <blockquote className="font-serif text-3xl md:text-4xl leading-relaxed font-light">
-          “Dan di antara tanda-tanda kebesaran-Nya,
-          <br />
-          Dia menciptakan pasangan agar kamu menemukan
-          <span className="italic text-[#d6c28f]"> ketenangan</span>.”
-        </blockquote>
-
-        {/* Divider */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="origin-center mx-auto w-24 h-[1px] bg-[#d6c28f]/60"
-        />
-
-        {/* Source */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 0.6 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8 }}
-          className="text-[11px] tracking-[0.4em] uppercase"
-        >
-          QS. Ar-Rum : 21
-        </motion.p>
+        <span className="text-amber-700 text-5xl font-serif">“</span>
+        <p className="text-white text-xl md:text-2xl font-serif italic leading-relaxed mb-6">
+          "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan
+          pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung
+          dan merasa tenteram kepadanya."
+        </p>
+        <div className="h-[1px] w-20 bg-amber-400 mx-auto mb-4" />
+        <p className="text-white uppercase tracking-[0.3em] text-sm font-medium">
+          — Ar-Rum: 21
+        </p>
       </motion.div>
     </section>
   );

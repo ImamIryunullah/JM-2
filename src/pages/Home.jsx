@@ -1,75 +1,60 @@
-import { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-
-import HeroSection from "./Hero";
+import Cover from "./InvitationContent/Cover";
 import QuoteSection from "./InvitationContent/Quote";
 import CoupleSection from "./InvitationContent/Couple";
-import LoveStorySection from "./InvitationContent/LoveStory";
 import EventSection from "./InvitationContent/Event";
-import GallerySection from "./InvitationContent/Gallery";
-import GiftSection from "./InvitationContent/Gift";
-import RSVPSection from "./InvitationContent/RVSP";
+import GallerySection from "./InvitationContent/Galeri";
+import StorySection from "./InvitationContent/Story";
+import RSVPSection from "./InvitationContent/RSVP";
+import GiftSection from "./InvitationContent/WeddingGift";
 import ClosingSection from "./InvitationContent/Closing";
-import AudioPlayer from "../components/AudioPlayer";
 
 const Home = () => {
   const [opened, setOpened] = useState(false);
 
-  useEffect(() => {
-    document.body.style.overflow = opened ? "auto" : "hidden";
-  }, [opened]);
-
   return (
-    <main className="relative min-h-screen text-white">
-      {/* GLOBAL ANIMATED BACKGROUND */}
-      <motion.div
-        className="fixed inset-0 z-0"
-        initial={{ opacity: 0, scale: 1.1 }}
-        animate={{
-          opacity: 1,
-          scale: [1, 1.08],
-        }}
-        transition={{
-          opacity: { duration: 1.8, ease: "easeOut" },
-          scale: {
-            duration: 30,
-            ease: "easeInOut",
-            repeat: Infinity,
-            repeatType: "mirror",
-          },
-        }}
-      >
-        <img
-          src="/galeri/PreWed.jpg"
-          alt="Prewedding Background"
-          className="w-full h-full object-cover"
-        />
+    <main className="relative min-h-screen w-full">
+      <Cover onOpen={() => setOpened(true)} />
 
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/60" />
-
-        {/* Cinematic gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/40 to-black/90" />
-      </motion.div>
-
-      {/* HERO */}
-      {!opened && <HeroSection onOpen={() => setOpened(true)} />}
-
-      {/* CONTENT */}
       {opened && (
-        <div className="relative z-10">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 2 }}
+          className="fixed inset-0 z-0"
+        >
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src="/prewedding.mp4" type="video/mp4" />
+          </video>
+
+          {/* UBAH BAGIAN INI: Gunakan bg-black/40 agar teks putih lebih "pop" */}
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px]" />
+        </motion.div>
+      )}
+      {opened && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="relative z-10"
+        >
           <QuoteSection />
           <CoupleSection />
-          <LoveStorySection />
           <EventSection />
+          <StorySection />
           <GallerySection />
-          <GiftSection />
           <RSVPSection />
+          <GiftSection />
           <ClosingSection />
-        </div>
+        </motion.div>
       )}
-
-      {opened && <AudioPlayer />}
     </main>
   );
 };
